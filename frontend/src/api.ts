@@ -1,7 +1,8 @@
 import axios from 'axios';
 import type { SortRequest, SortResponse } from './types';
 
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? '' : 'http://localhost:8000');
 
 export const api = {
   sortPackages: async (request: SortRequest): Promise<SortResponse> => {

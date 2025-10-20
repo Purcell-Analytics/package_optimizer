@@ -1,0 +1,27 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="#3B82F6"/>
+
+  <!-- Main package box -->
+  <rect x="60" y="65" width="80" height="70" fill="#60A5FA" stroke="#DBEAFE" stroke-width="3"/>
+
+  <!-- Box flap -->
+  <path d="M60 65 L100 45 L140 65" fill="#93C5FD" stroke="#DBEAFE" stroke-width="3"/>
+
+  <!-- Sorting arrows -->
+  <g transform="translate(35, 90)">
+    <!-- Green arrow (up - STANDARD) -->
+    <path d="M5 15 L5 5 L0 10 L5 5 L10 10 Z" fill="#22C55E"/>
+  </g>
+
+  <g transform="translate(155, 90)">
+    <!-- Red arrow (down - REJECTED) -->
+    <path d="M5 5 L5 15 L0 10 L5 15 L10 10 Z" fill="#EF4444"/>
+  </g>
+
+  <!-- Yellow indicator (SPECIAL) -->
+  <circle cx="100" cy="150" r="8" fill="#EAB308"/>
+
+  <!-- Text -->
+  <text x="100" y="175" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">PackageSorter</text>
+</svg>
