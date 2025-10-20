@@ -1,0 +1,14 @@
+import axios from 'axios';
+import { SortRequest, SortResponse } from './types';
+
+const API_BASE_URL = 'http://localhost:8000';
+
+export const api = {
+  sortPackages: async (request: SortRequest): Promise<SortResponse> => {
+    const response = await axios.post<SortResponse>(
+      `${API_BASE_URL}/packages/sort/`,
+      request
+    );
+    return response.data;
+  },
+};

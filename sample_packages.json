@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Small Box",
+    "height": 10,
+    "width": 10,
+    "length": 10,
+    "weight": 5
+  },
+  {
+    "name": "Heavy Box",
+    "height": 50,
+    "width": 50,
+    "length": 50,
+    "weight": 25
+  },
+  {
+    "name": "Bulky Box",
+    "height": 160,
+    "width": 50,
+    "length": 50,
+    "weight": 15
+  },
+  {
+    "name": "Rejected Package",
+    "height": 200,
+    "width": 100,
+    "length": 100,
+    "weight": 30
+  },
+  {
+    "name": "Large Volume",
+    "height": 120,
+    "width": 110,
+    "length": 90,
+    "weight": 18
+  },
+  {
+    "name": "Medium Standard",
+    "height": 30,
+    "width": 40,
+    "length": 50,
+    "weight": 12
+  }
+]
