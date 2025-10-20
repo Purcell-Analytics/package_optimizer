@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Package, ClassifiedPackage } from './types';
+import type { Package, ClassifiedPackage } from './types';
 import { api } from './api';
 
 function App() {

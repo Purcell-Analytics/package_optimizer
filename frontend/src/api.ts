@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { SortRequest, SortResponse } from './types';
+import type { SortRequest, SortResponse } from './types';
 
 const API_BASE_URL = 'http://localhost:8000';
 
