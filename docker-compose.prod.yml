@@ -1,0 +1,42 @@
+version: '3.8'
+
+# Production Docker Compose Configuration
+# This configuration is designed for deployment with host Nginx
+# Ports are exposed only on localhost for security
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: packagesorter_db
+    environment:
+      POSTGRES_DB: package_optimizer_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres123}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  web:
+    build: .
+    container_name: packagesorter_app
+    environment:
+      - DEBUG=False
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
+      - DATABASE_URL=postgres://postgres:${DB_PASSWORD:-postgres123}@db:5432/package_optimizer_db
+      - ALLOWED_HOSTS=${DOMAIN:-localhost,127.0.0.1}
+    ports:
+      # Expose only on localhost - host Nginx will proxy to these
+      - "127.0.0.1:8020:8000"  # FastAPI
+      - "127.0.0.1:8021:8001"  # Django
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

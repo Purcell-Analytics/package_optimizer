@@ -1,5 +1,8 @@
 version: '3.8'
 
+# Development Docker Compose Configuration
+# Includes all services with ports exposed for easy access
+
 services:
   db:
     image: postgres:15-alpine
