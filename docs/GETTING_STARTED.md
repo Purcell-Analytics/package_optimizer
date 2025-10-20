@@ -24,7 +24,7 @@ cd package_optimizer
 The easiest way to get started is to run the start script:
 
 ```bash
-./start.sh
+./scripts/start.sh
 ```
 
 This single command will:
@@ -49,7 +49,7 @@ Once all services are running, open your browser:
 If you want to access the Django Admin panel:
 
 ```bash
-./init_db.sh
+./scripts/init_db.sh
 ```
 
 This creates an admin user:
@@ -162,7 +162,7 @@ curl -X POST http://localhost:8000/packages/sort/ \
   }'
 
 # Or use the test script
-python test_api.py
+python scripts/test_api.py
 ```
 
 ### 4. Exploring the API
@@ -237,19 +237,19 @@ Visit http://localhost:8000/docs for interactive API documentation (Swagger UI).
 
 ```bash
 # Check service status
-./status.sh
+./scripts/status.sh
 
 # Stop all services
-./stop.sh
+./scripts/stop.sh
 
 # Restart services
-./stop.sh && ./start.sh
+./scripts/stop.sh && ./scripts/start.sh
 
 # Initialize database with admin user
-./init_db.sh
+./scripts/init_db.sh
 
 # Test API
-python test_api.py
+python scripts/test_api.py
 ```
 
 ## Troubleshooting
@@ -257,8 +257,8 @@ python test_api.py
 ### Port Already in Use
 
 ```bash
-./stop.sh  # Kill any existing processes
-./start.sh  # Restart
+./scripts/stop.sh  # Kill any existing processes
+./scripts/start.sh  # Restart
 ```
 
 ### Python Dependencies Issues
@@ -325,7 +325,7 @@ All three services support hot reload:
 
 ```bash
 # Test API endpoint
-python test_api.py
+python scripts/test_api.py
 
 # Or use sample data
 curl -X POST http://localhost:8000/packages/sort/ \
@@ -345,8 +345,8 @@ curl -X POST http://localhost:8000/packages/sort/ \
 If you encounter issues:
 
 1. Check the logs: `tail -f *.log`
-2. Verify all services are running: `./status.sh`
-3. Try restarting: `./stop.sh && ./start.sh`
+2. Verify all services are running: `./scripts/status.sh`
+3. Try restarting: `./scripts/stop.sh && ./scripts/start.sh`
 4. Review the main README.md for more details
 
 ## Summary of URLs

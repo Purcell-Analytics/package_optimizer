@@ -29,7 +29,7 @@
 
 #### Configuration Files
 - ✅ **.env.production.example** - Production environment template
-- ✅ **deploy.sh** - One-command deployment script
+- ✅ **scripts/deploy.sh** - One-command deployment script
 
 #### Documentation
 - ✅ **DEPLOYMENT.md** - Comprehensive deployment guide
@@ -78,7 +78,7 @@ scp -r . user@your-server-ip:/opt/packagesorter
 
 # 3. Run deployment script
 cd /opt/packagesorter
-./deploy.sh
+./scripts/deploy.sh
 
 # That's it! ✅
 ```

@@ -3,11 +3,11 @@
 ## 🚀 Quick Commands
 
 ```bash
-./start.sh      # Start all services
-./stop.sh       # Stop all services
-./status.sh     # Check service status
-./init_db.sh    # Initialize database with admin user
-python test_api.py  # Test the API
+./scripts/start.sh      # Start all services
+./scripts/stop.sh       # Stop all services
+./scripts/status.sh     # Check service status
+./scripts/init_db.sh    # Initialize database with admin user
+python scripts/test_api.py  # Test the API
 ```
 
 ## 🌐 URLs
@@ -90,7 +90,7 @@ Rejected Box (200×100×100 cm, 30 kg)
 
 ```bash
 # Ports busy?
-./stop.sh && ./start.sh
+./scripts/stop.sh && ./scripts/start.sh
 
 # Check logs
 tail -f django.log
@@ -114,14 +114,18 @@ package_optimizer/
 ├── frontend/          # React app (port 5173)
 ├── api/               # FastAPI (port 8000)
 ├── backend/           # Django (port 8001)
-├── *.sh               # Management scripts
-├── test_api.py        # API test script
+├── scripts/           # Management scripts
+│   ├── start.sh
+│   ├── stop.sh
+│   ├── status.sh
+│   └── test_api.py
+├── docs/              # Documentation
 └── sample_packages.json  # Test data
 ```
 
 ## 🔐 Default Admin Credentials
 
-After running `./init_db.sh`:
+After running `./scripts/init_db.sh`:
 - **Username**: admin
 - **Password**: admin123
 - **URL**: http://localhost:8001/admin

@@ -55,7 +55,7 @@ DNS propagation can take 5 minutes to 48 hours (usually it's quick).
 Run the deployment script:
 
 ```bash
-./deploy-to-server.sh
+./scripts/deploy-to-server.sh
 ```
 
 This script will:
@@ -99,7 +99,7 @@ To change:
 Once your app is working on HTTP, add SSL for HTTPS:
 
 ```bash
-./setup-ssl.sh
+./scripts/setup-ssl.sh
 ```
 
 This will:
@@ -140,7 +140,7 @@ docker compose down
 ### Update Deployment
 ```bash
 # On your local machine, after making changes:
-./deploy-to-server.sh
+./scripts/deploy-to-server.sh
 ```
 
 ### Backup Database
@@ -190,7 +190,7 @@ docker compose logs
 ### Frontend Not Loading
 ```bash
 # Rebuild and redeploy
-./deploy-to-server.sh
+./scripts/deploy-to-server.sh
 ```
 
 ---
@@ -199,8 +199,8 @@ docker compose logs
 
 ✅ `.env.production` - Your domain and database password configured
 ✅ `nginx.conf` - Web server configured for ajp-test-site.com
-✅ `deploy-to-server.sh` - Automated deployment script
-✅ `setup-ssl.sh` - SSL certificate setup
+✅ `scripts/deploy-to-server.sh` - Automated deployment script
+✅ `scripts/setup-ssl.sh` - SSL certificate setup
 ✅ `docker-compose.yml` - Full stack configuration
 
 ---
@@ -230,9 +230,9 @@ Internet → Nginx (80/443)
 ## Ready to Deploy?
 
 1. ✅ Test SSH: `ssh root@143.198.141.12`
-2. ✅ Run: `./deploy-to-server.sh`
+2. ✅ Run: `./scripts/deploy-to-server.sh`
 3. ✅ Wait ~5-10 minutes
 4. ✅ Visit: http://ajp-test-site.com
-5. ✅ Optional: Run `./setup-ssl.sh` for HTTPS
+5. ✅ Optional: Run `./scripts/setup-ssl.sh` for HTTPS
 
 **Let's deploy! 🚀**
