@@ -2,6 +2,12 @@
 
 A production-ready, full-stack package classification and sorting system built with React, FastAPI, and Django.
 
+> **📋 Technical Challenge?** If you're reviewing the Thoughtful Automation technical challenge submission, see **[TECHNICAL_CHALLENGE.md](TECHNICAL_CHALLENGE.md)** for:
+> - Core `sort()` function implementation
+> - 45 comprehensive unit tests (100% pass rate)
+> - Quick testing instructions
+> - Challenge requirements checklist
+
 ## Overview
 
 PackageSorter is an automated package classification system that categorizes packages into three categories based on their physical dimensions and weight, enabling efficient routing and handling decisions.
@@ -20,6 +26,29 @@ PackageSorter is an automated package classification system that categorizes pac
 
 **Heavy Package**: A package is considered heavy if:
 - Its weight ≥ 20 kg
+
+## Core Sorting Function
+
+The heart of PackageSorter is the `sort()` function, which implements the classification logic:
+
+```python
+from sort_function import sort
+
+# Returns: "STANDARD", "SPECIAL", or "REJECTED"
+result = sort(width=10, height=10, length=10, mass=5)
+print(result)  # → "STANDARD"
+```
+
+**Quick Test:**
+```bash
+# Run demonstration
+python sort_function.py
+
+# Run test suite (45 tests)
+python test_sort_function.py
+```
+
+For complete documentation of the core function, see **[TECHNICAL_CHALLENGE.md](TECHNICAL_CHALLENGE.md)**.
 
 ## Technology Stack
 
@@ -219,6 +248,10 @@ Classify and sort packages based on dimensions and weight.
 
 ```
 package_optimizer/
+├── sort_function.py           # ⭐ Core sorting function (challenge solution)
+├── test_sort_function.py      # ⭐ 45 unit tests with 100% pass rate
+├── TECHNICAL_CHALLENGE.md     # ⭐ Technical challenge documentation
+│
 ├── api/                       # FastAPI Application Layer
 │   └── main.py               # API routes, classification logic, Pydantic models
 │

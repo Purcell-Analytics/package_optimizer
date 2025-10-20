@@ -90,10 +90,10 @@ else
 fi
 
 echo ""
-echo "Building and starting containers..."
-docker compose down 2>/dev/null || true
-docker compose build
-docker compose up -d
+echo "Building and starting containers with production configuration..."
+docker compose -f docker-compose.prod.yml down 2>/dev/null || true
+docker compose -f docker-compose.prod.yml build
+docker compose -f docker-compose.prod.yml up -d
 
 echo ""
 echo "Waiting for services to start..."
@@ -116,8 +116,8 @@ echo "  Password: admin123"
 echo "  ⚠️  CHANGE THIS IMMEDIATELY!"
 echo ""
 echo "Check status with:"
-echo "  docker compose ps"
-echo "  docker compose logs -f"
+echo "  docker compose -f docker-compose.prod.yml ps"
+echo "  docker compose -f docker-compose.prod.yml logs -f"
 ENDSSH
 
 echo ""
@@ -132,5 +132,8 @@ echo ""
 echo "Next steps:"
 echo "  1. Test the application"
 echo "  2. Change admin password at /admin"
-echo "  3. Set up SSL (see DEPLOYMENT.md)"
+echo "  3. Set up SSL (see deployment/PRODUCTION_DEPLOYMENT.md)"
+echo ""
+echo "Note: Using docker-compose.prod.yml for production deployment"
+echo "Backend services bound to localhost:8020 (FastAPI) and localhost:8021 (Django)"
 echo ""
